@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080609"><meta name="description" content="ZenPause, bienestar digital">
+<title>Mi perfil | ZenPause</title><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ZenPause"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="../assets/icon-192.png"><link rel="stylesheet" href="../css/styles.css"></head>
+<body data-page="perfil">
+
+<header class="top">
+  <a class="brand" href="inicio.html"><img src="../assets/logo.png" alt="ZenPause"></a>
+  <button class="hamb" id="menu" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  <nav id="nav" aria-label="Navegación principal">
+    <a href="inicio.html">Inicio</a><a href="enfoque.html">Enfoque</a>
+    <a href="estadisticas.html">Estadísticas</a><a href="comunidad.html">Comunidad</a>
+    <a href="profesionales.html" data-common-only>Profesionales</a><a href="soporte.html">Soporte</a><a class="nav-install" href="instalar.html">Instalar app</a>
+  </nav>
+  <div class="top-actions"><button class="btn ghost btn-small install-header" id="installHeader">Instalar app</button>
+    <div class="auth-actions"><button class="btn ghost" data-open-auth="user" data-mode="login">Iniciar sesión</button><button class="btn primary" data-open-auth="user" data-mode="register">Registrarme</button></div>
+    <div class="user-actions hidden"><a class="user-chip" href="perfil.html"><span class="avatar" data-avatar>U</span><span data-user-name>Mi perfil</span></a><button class="btn ghost btn-small" data-logout>Cerrar sesión</button></div>
+  </div>
+</header>
+
+<main>
+<section class="wrap section page-intro"><p class="eyebrow">— TU ESPACIO PERSONAL</p><h1>Mi perfil</h1><p class="lead">Tu cuenta y tus preferencias de ZenPause.</p></section>
+<section class="wrap content-wrap">
+<div id="profileGuest" class="panel guest-panel">
+  <h2>Tu espacio personal te espera</h2><p class="muted">Ingresá para administrar tu cuenta, tus preferencias y tu progreso.</p>
+  <div class="actions"><button class="btn primary" data-open-auth="user" data-mode="login">Iniciar sesión</button><button class="btn ghost" data-open-auth="user" data-mode="register">Crear cuenta</button><button class="btn ghost" data-open-auth="pro" data-mode="login">Ingresar como profesional</button></div>
+</div>
+<div id="profileCard" class="profile-layout hidden">
+  <aside class="panel profile-sidebar">
+    <div class="avatar-wrap"><div class="avatar avatar-large" id="profileAvatar" data-profile-avatar>U</div><label class="photo-upload">Cambiar foto<input id="profilePhoto" type="file" accept="image/*" hidden></label></div>
+    <span class="tag" id="profileRole">USUARIO</span><h2 id="profileName">Mi perfil</h2><p class="muted" id="profileEmail"></p>
+    <div class="profile-side-links"><a href="estadisticas.html">▥ Mis estadísticas</a><a href="enfoque.html">◷ Nueva sesión de enfoque</a><a href="soporte.html">? Ayuda y soporte</a></div>
+    <button class="btn ghost wide" data-logout>Cerrar sesión</button>
+  </aside>
+  <div class="profile-main">
+    <div class="profile-welcome"><div><p class="eyebrow">— TU CUENTA ZENPAUSE</p><h2 id="profileGreeting">¡Hola!</h2><p class="muted">Administrá tu información y personalizá tu experiencia.</p></div><span class="tag" id="profileType">USUARIO COMÚN</span></div>
+    <form id="profileForm" class="panel profile-form">
+      <h3>Información personal</h3>
+      <div class="formrow"><label>Nombre completo<input id="editName" required maxlength="80"></label><label>Correo electrónico<input id="editEmail" type="email" disabled></label></div>
+      <div id="commonFields">
+        <div class="formrow"><label>Ocupación<input id="occupation" placeholder="Ej. Estudiante"></label><label>Objetivo personal<select id="goal"><option value="">Elegí un objetivo</option><option>Mejorar mi concentración</option><option>Reducir el tiempo de pantalla</option><option>Organizar mis hábitos</option><option>Descansar mejor</option></select></label></div>
+        <label>Sobre mí<textarea id="about" maxlength="400" placeholder="Contanos un poco sobre vos..."></textarea></label>
+        <label>Hábitos que quiero mejorar<input id="habits" placeholder="Ej. Menos redes sociales, más lectura"></label>
+      </div>
+      <div id="professionalFields" class="hidden">
+        <div class="formrow"><label>Especialidad<input id="proSpecialty" placeholder="Ej. Psicología"></label><label>Matrícula / credencial<input id="license" placeholder="Número de matrícula (opcional)"></label></div>
+        <div class="formrow"><label>Institución / consultorio<input id="institution" placeholder="Nombre de institución"></label><label>Modalidad de atención<select id="modality"><option value="">Seleccionar</option><option>Presencial</option><option>Virtual</option><option>Presencial y virtual</option></select></label></div>
+        <div style="margin-bottom:16px">
+          <span style="display:block;font-size:12px;font-weight:700;color:#eee0e9">Días de atención habilitados</span>
+          <div class="pro-days-check" id="proAvailDays">
+            <label><input type="checkbox" value="mon"> Lunes</label>
+            <label><input type="checkbox" value="tue"> Martes</label>
+            <label><input type="checkbox" value="wed"> Miércoles</label>
+            <label><input type="checkbox" value="thu"> Jueves</label>
+            <label><input type="checkbox" value="fri"> Viernes</label>
+            <label><input type="checkbox" value="sat"> Sábado</label>
+            <label><input type="checkbox" value="sun"> Domingo</label>
+          </div>
+        </div>
+        <label>Horarios de atención (separados por coma)<input id="proHours" placeholder="Ej. 09:00, 10:30, 14:00, 16:00"></label>
+        <label>Presentación profesional<textarea id="proBio" maxlength="600" placeholder="Contá tu formación, experiencia y enfoque..."></textarea></label>
+        <label>Contacto profesional<input id="proContact" placeholder="Email o teléfono de contacto"></label>
+      </div>
+      <div class="formrow"><label>País / ciudad<input id="location" placeholder="Ej. Buenos Aires, Argentina"></label><label>Fecha de nacimiento (opcional)<input id="birthdate" type="date"></label></div>
+      <div class="actions"><button class="btn primary" type="submit">Guardar cambios</button><button class="btn ghost" type="reset" id="cancelEdit">Restablecer formulario</button></div>
+      <p id="profileMessage" class="form-message" aria-live="polite"></p>
+    </form>
+    <div class="panel account-panel"><div><h3>Instalar ZenPause</h3><p class="muted">Agregá la aplicación a la pantalla de inicio para abrirla como una app.</p></div><button class="btn primary" id="installApp">Instalar aplicación</button><p class="fineprint" id="installHelp">Si no aparece la instalación automática, abrí el menú del navegador y elegí “Agregar a pantalla de inicio” o “Instalar aplicación”.</p></div>
+    <div class="panel account-panel"><div><h3>Tu cuenta</h3><p class="muted">Tipo de cuenta: <b id="accountKind">Usuario común</b><br>Miembro desde: <b id="profileSince">—</b></p></div><button class="btn ghost" data-logout>Cerrar sesión</button></div>
+  </div>
+</div>
+</section>
+</main>
+<footer><b>ZenPause</b><span>© 2026 ZenPause · Tu bienestar digital importa.</span><a href="instalar.html">Instalar app</a><a href="inicio.html">Volver al inicio ↑</a></footer>
+
+<dialog id="authDialog" class="auth-dialog">
+  <button class="close" data-close-auth aria-label="Cerrar">×</button>
+  <div class="dialogbrand"><img src="../assets/icon-192.png" alt=""> <b>ZenPause</b></div>
+  <p class="eyebrow">TU BIENESTAR DIGITAL</p><h2 id="authTitle">Ingresar a tu cuenta</h2>
+  <div class="role-switch"><button type="button" class="on" data-auth-role="user">Usuario común</button><button type="button" data-auth-role="pro">Profesional</button></div>
+  <div class="tabs"><button type="button" class="on" data-auth-mode="login">Iniciar sesión</button><button type="button" data-auth-mode="register">Crear cuenta</button></div>
+  <form id="authForm">
+    <label class="register-only hidden">Nombre completo<input id="authName" autocomplete="name"></label>
+    <label class="pro-only hidden register-only">Especialidad<input id="authSpecialty" placeholder="Ej. Psicología"></label>
+    <label>Correo electrónico<input id="authEmail" type="email" autocomplete="email" required></label>
+    <label>Contraseña<input id="authPassword" type="password" minlength="6" autocomplete="current-password" required></label>
+    <p class="register-only hidden fineprint">Al menos 8 caracteres, una mayúscula y un número.</p>
+    <label class="register-only hidden">Repetir contraseña<input id="authConfirm" type="password" minlength="6" autocomplete="new-password"></label>
+    <p id="authMessage" class="form-message" aria-live="polite"></p>
+    <button class="btn primary wide" id="authSubmit">Iniciar sesión</button>
+  </form>
+  <p class="fineprint">Versión de demostración: las cuentas se guardan en este navegador. Para publicar la aplicación se recomienda conectar Firebase Authentication o un servidor seguro.</p>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="../js/app.js"></script></body></html>

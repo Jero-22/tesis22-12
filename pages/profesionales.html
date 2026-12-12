@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080609"><meta name="description" content="ZenPause, bienestar digital">
+<title>Profesionales | ZenPause</title><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ZenPause"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="../assets/icon-192.png"><link rel="stylesheet" href="../css/styles.css"></head>
+<body data-page="profesionales">
+
+<header class="top">
+  <a class="brand" href="inicio.html"><img src="../assets/logo.png" alt="ZenPause"></a>
+  <button class="hamb" id="menu" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  <nav id="nav" aria-label="Navegación principal">
+    <a href="inicio.html">Inicio</a><a href="enfoque.html">Enfoque</a>
+    <a href="estadisticas.html">Estadísticas</a><a href="comunidad.html">Comunidad</a>
+    <a href="profesionales.html" data-common-only>Profesionales</a><a href="soporte.html">Soporte</a><a class="nav-install" href="instalar.html">Instalar app</a>
+  </nav>
+  <div class="top-actions"><button class="btn ghost btn-small install-header" id="installHeader">Instalar app</button>
+    <div class="auth-actions"><button class="btn ghost" data-open-auth="user" data-mode="login">Iniciar sesión</button><button class="btn primary" data-open-auth="user" data-mode="register">Registrarme</button></div>
+    <div class="user-actions hidden"><a class="user-chip" href="perfil.html"><span class="avatar" data-avatar>U</span><span data-user-name>Mi perfil</span></a><button class="btn ghost btn-small" data-logout>Cerrar sesión</button></div>
+  </div>
+</header>
+
+<main>
+<section class="wrap section page-intro" data-common-only><p class="eyebrow">— ACOMPAÑAMIENTO</p><h1>Profesionales</h1><p class="lead">Orientación para desarrollar una relación más saludable con la tecnología.</p>
+<div class="actions"><button class="btn primary" data-open-auth="pro" data-mode="register">Crear perfil profesional</button><button class="btn ghost" data-open-auth="pro" data-mode="login">Ingresar como profesional</button></div></section>
+<section class="wrap content-wrap professionals-page" data-common-only>
+<div class="pro-section-heading"><div><p class="eyebrow">— RED DE ACOMPAÑAMIENTO</p><h2>Encontrá tu espacio de bienestar</h2><p class="muted">Profesionales con distintas áreas de especialización para acompañarte en tus hábitos digitales.</p></div><span class="pro-count">3 perfiles disponibles</span></div>
+<div class="cards professional-cards">
+<article class="professional-card"><div class="pro-card-top"><b class="ico">SM</b><span class="availability"><i></i> Agenda disponible</span></div><span class="tag">PSICOLOGÍA</span><h3>Lic. Sofía Méndez</h3><p>Escucha y acompañamiento para construir hábitos saludables y mejorar el bienestar cotidiano.</p><div class="pro-meta"><span>⌑ Lunes, miércoles y viernes</span><span>◷ 09:00 a 13:30</span></div><a class="btn ghost" href="#agendar-turno">Ver horarios y reservar</a></article>
+<article class="professional-card"><div class="pro-card-top"><b class="ico">MQ</b><span class="availability"><i></i> Agenda disponible</span></div><span class="tag">BIENESTAR DIGITAL</span><h3>Dr. Martín Quiroga</h3><p>Herramientas prácticas para organizar el tiempo, reducir distracciones y crear rutinas conscientes.</p><div class="pro-meta"><span>⌑ Martes y jueves</span><span>◷ 14:00 a 18:30</span></div><a class="btn ghost" href="#agendar-turno">Ver horarios y reservar</a></article>
+<article class="professional-card"><div class="pro-card-top"><b class="ico">CB</b><span class="availability"><i></i> Agenda disponible</span></div><span class="tag">EDUCACIÓN</span><h3>Lic. Carla Benítez</h3><p>Estrategias para estudiar con foco, planificar descansos y reducir interrupciones digitales.</p><div class="pro-meta"><span>⌑ Lunes, jueves y sábados</span><span>◷ 10:00 a 15:00</span></div><a class="btn ghost" href="#agendar-turno">Ver horarios y reservar</a></article>
+</div>
+
+<article id="agendar-turno" class="panel form pro-booking-panel">
+  <span class="tag">AGENDA DE SESIONES</span>
+  <h2 style="margin:10px 0 6px">Reservar orientación profesional</h2>
+  <p class="muted">Elegí un profesional, un día habilitado y un horario disponible. Los días fuera de su agenda están desactivados y no se pueden seleccionar.</p>
+  <form id="bookingForm">
+    <label>Seleccioná un profesional
+      <select id="proSelect"></select>
+    </label>
+    <p id="proScheduleInfo" class="muted" style="margin:4px 0 8px"></p>
+    <span style="display:block;font-size:12px;font-weight:700;color:#eee0e9">Días disponibles</span>
+    <div id="proDaysGrid" class="days-grid" role="group" aria-label="Días de atención del profesional"></div>
+    <div id="proSlotsWrap" class="hidden">
+      <span style="display:block;font-size:12px;font-weight:700;color:#eee0e9">Horarios disponibles</span>
+      <div id="proSlotsRow" class="slots-row"></div>
+    </div>
+    <div class="formrow">
+      <label>Tu nombre<input id="bookName" required placeholder="Ej. Jerónimo Martín"></label>
+      <label>Tu correo<input id="bookEmail" type="email" required placeholder="tu@correo.com"></label>
+    </div>
+    <button type="submit" class="btn primary">Confirmar reserva</button>
+    <div id="bookingMsg" class="booking-confirmation hidden" role="status" aria-live="polite"></div>
+  </form>
+</article>
+<p class="muted fineprint" style="margin-top:16px">Perfiles ilustrativos y profesionales registrados. ZenPause no reemplaza la atención médica o psicológica de urgencia.</p></section>
+<section class="wrap section pro-workspace hidden" data-pro-only>
+  <div class="pro-workspace-head"><div><p class="eyebrow">— ESPACIO DE TRABAJO</p><h1>Hola, <span id="proWelcomeName">profesional</span></h1><p class="lead">Tu centro de gestión de acompañamiento, agenda y seguimiento.</p></div><span class="pro-status-pill"><i></i> Perfil profesional activo</span></div>
+  <div class="pro-kpi-grid">
+    <article class="pro-kpi"><span>Solicitudes recibidas</span><strong id="proTotalBookings">0</strong><small>Reservas registradas</small></article>
+    <article class="pro-kpi"><span>Próximas sesiones</span><strong id="proUpcomingBookings">0</strong><small>Turnos pendientes</small></article>
+    <article class="pro-kpi"><span>Días de atención</span><strong id="proWorkingDays">0</strong><small>Según tu disponibilidad</small></article>
+    <article class="pro-kpi"><span>Horarios publicados</span><strong id="proPublishedSlots">0</strong><small>Bloques por día</small></article>
+  </div>
+  <div class="pro-workspace-grid">
+    <article class="panel pro-agenda-panel"><div class="panel-heading"><div><p class="eyebrow">— TU AGENDA</p><h2>Solicitudes de citas</h2></div><span class="tag">ACTIVIDAD</span></div><div id="proAppointments" class="pro-appointments"><p class="muted">Todavía no tenés solicitudes de citas.</p></div></article>
+    <article class="panel pro-profile-panel"><p class="eyebrow">— TU PERFIL PÚBLICO</p><h2>Presentación profesional</h2><p class="muted">Mantené actualizada tu información para que las personas puedan encontrarte y reservar un espacio.</p><div class="pro-profile-summary"><b id="proDashboardSpecialty">Especialidad no definida</b><span id="proDashboardAvailability">Configurá tus días y horarios desde Mi perfil.</span></div><a class="btn primary" href="perfil.html">Administrar mi perfil</a></article>
+  </div>
+  <p class="fineprint">Las solicitudes que aparecen aquí se guardan en este navegador en esta versión de demostración. Para recibir reservas de otros dispositivos será necesario conectar una base de datos y un servicio de notificaciones.</p>
+</section>
+</main>
+<footer><b>ZenPause</b><span>© 2026 ZenPause · Tu bienestar digital importa.</span><a href="instalar.html">Instalar app</a><a href="inicio.html">Volver al inicio ↑</a></footer>
+
+<dialog id="authDialog" class="auth-dialog">
+  <button class="close" data-close-auth aria-label="Cerrar">×</button>
+  <div class="dialogbrand"><img src="../assets/icon-192.png" alt=""> <b>ZenPause</b></div>
+  <p class="eyebrow">TU BIENESTAR DIGITAL</p><h2 id="authTitle">Ingresar a tu cuenta</h2>
+  <div class="role-switch"><button type="button" class="on" data-auth-role="user">Usuario común</button><button type="button" data-auth-role="pro">Profesional</button></div>
+  <div class="tabs"><button type="button" class="on" data-auth-mode="login">Iniciar sesión</button><button type="button" data-auth-mode="register">Crear cuenta</button></div>
+  <form id="authForm">
+    <label class="register-only hidden">Nombre completo<input id="authName" autocomplete="name"></label>
+    <label class="pro-only hidden register-only">Especialidad<input id="authSpecialty" placeholder="Ej. Psicología"></label>
+    <label>Correo electrónico<input id="authEmail" type="email" autocomplete="email" required></label>
+    <label>Contraseña<input id="authPassword" type="password" minlength="6" autocomplete="current-password" required></label>
+    <p class="register-only hidden fineprint">Al menos 8 caracteres, una mayúscula y un número.</p>
+    <label class="register-only hidden">Repetir contraseña<input id="authConfirm" type="password" minlength="6" autocomplete="new-password"></label>
+    <p id="authMessage" class="form-message" aria-live="polite"></p>
+    <button class="btn primary wide" id="authSubmit">Iniciar sesión</button>
+  </form>
+  <p class="fineprint">Versión de demostración: las cuentas se guardan en este navegador. Para publicar la aplicación se recomienda conectar Firebase Authentication o un servidor seguro.</p>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="../js/app.js"></script></body></html>

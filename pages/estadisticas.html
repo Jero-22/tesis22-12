@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080609"><meta name="description" content="ZenPause, bienestar digital">
+<title>Estadísticas | ZenPause</title><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ZenPause"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="../assets/icon-192.png"><link rel="stylesheet" href="../css/styles.css"></head>
+<body data-page="estadisticas">
+
+<header class="top">
+  <a class="brand" href="inicio.html"><img src="../assets/logo.png" alt="ZenPause"></a>
+  <button class="hamb" id="menu" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  <nav id="nav" aria-label="Navegación principal">
+    <a href="inicio.html">Inicio</a><a href="enfoque.html">Enfoque</a>
+    <a href="estadisticas.html">Estadísticas</a><a href="comunidad.html">Comunidad</a>
+    <a href="profesionales.html" data-common-only>Profesionales</a><a href="soporte.html">Soporte</a><a class="nav-install" href="instalar.html">Instalar app</a>
+  </nav>
+  <div class="top-actions"><button class="btn ghost btn-small install-header" id="installHeader">Instalar app</button>
+    <div class="auth-actions"><button class="btn ghost" data-open-auth="user" data-mode="login">Iniciar sesión</button><button class="btn primary" data-open-auth="user" data-mode="register">Registrarme</button></div>
+    <div class="user-actions hidden"><a class="user-chip" href="perfil.html"><span class="avatar" data-avatar>U</span><span data-user-name>Mi perfil</span></a><button class="btn ghost btn-small" data-logout>Cerrar sesión</button></div>
+  </div>
+</header>
+
+<main>
+<section class="wrap section page-intro"><p class="eyebrow">— TU PROGRESO</p><h1>Estadísticas personales</h1><p class="lead">Un resumen de tus sesiones de enfoque registradas en este dispositivo.</p></section>
+<section class="wrap content-wrap stats-page">
+<div class="stats stats-primary">
+  <article class="panel stat-card"><span class="stat-icon">◷</span><div><span>Tiempo enfocado total</span><strong id="minutes">0 min</strong><small>Tiempo acumulado en sesiones completas</small></div></article>
+  <article class="panel stat-card"><span class="stat-icon">✓</span><div><span>Sesiones completadas</span><strong id="sessions">0</strong><small>Objetivos de enfoque alcanzados</small></div></article>
+  <article class="panel stat-card"><span class="stat-icon">▦</span><div><span>Días con actividad</span><strong id="days">0</strong><small>Días en los que registraste enfoque</small></div></article>
+</div>
+<div class="stats stats-secondary">
+  <article class="panel mini-stat"><span>Esta semana</span><strong id="weekMinutes">0 min</strong><small>Minutos registrados en los últimos siete días</small></article>
+  <article class="panel mini-stat"><span>Promedio por sesión</span><strong id="averageSession">0 min</strong><small>Duración media completada</small></article>
+  <article class="panel mini-stat"><span>Racha actual</span><strong id="streak">0 días</strong><small>Días consecutivos con actividad</small></article>
+</div>
+<article class="panel chart stats-chart"><div class="chart-heading"><div><p class="eyebrow">— SEGUIMIENTO SEMANAL</p><h2>Tu actividad</h2><p class="muted">Minutos enfocados por día durante los últimos 7 días.</p></div><span class="chart-total" id="weekTotal">0 min esta semana</span></div><div id="bars" class="bars" role="img" aria-label="Gráfico de minutos enfocados por día"></div><div class="chart-legend"><span><i></i> Minutos de enfoque</span><span>Los datos se actualizan al completar una sesión.</span></div></article>
+<div class="stats-note"><span>ⓘ</span><p>Las estadísticas se calculan a partir de las sesiones completadas en este dispositivo. Las sesiones pausadas o reiniciadas no se contabilizan.</p></div>
+</section>
+</main>
+<footer><b>ZenPause</b><span>© 2026 ZenPause · Tu bienestar digital importa.</span><a href="instalar.html">Instalar app</a><a href="inicio.html">Volver al inicio ↑</a></footer>
+
+<dialog id="authDialog" class="auth-dialog">
+  <button class="close" data-close-auth aria-label="Cerrar">×</button>
+  <div class="dialogbrand"><img src="../assets/icon-192.png" alt=""> <b>ZenPause</b></div>
+  <p class="eyebrow">TU BIENESTAR DIGITAL</p><h2 id="authTitle">Ingresar a tu cuenta</h2>
+  <div class="role-switch"><button type="button" class="on" data-auth-role="user">Usuario común</button><button type="button" data-auth-role="pro">Profesional</button></div>
+  <div class="tabs"><button type="button" class="on" data-auth-mode="login">Iniciar sesión</button><button type="button" data-auth-mode="register">Crear cuenta</button></div>
+  <form id="authForm">
+    <label class="register-only hidden">Nombre completo<input id="authName" autocomplete="name"></label>
+    <label class="pro-only hidden register-only">Especialidad<input id="authSpecialty" placeholder="Ej. Psicología"></label>
+    <label>Correo electrónico<input id="authEmail" type="email" autocomplete="email" required></label>
+    <label>Contraseña<input id="authPassword" type="password" minlength="6" autocomplete="current-password" required></label>
+    <p class="register-only hidden fineprint">Al menos 8 caracteres, una mayúscula y un número.</p>
+    <label class="register-only hidden">Repetir contraseña<input id="authConfirm" type="password" minlength="6" autocomplete="new-password"></label>
+    <p id="authMessage" class="form-message" aria-live="polite"></p>
+    <button class="btn primary wide" id="authSubmit">Iniciar sesión</button>
+  </form>
+  <p class="fineprint">Versión de demostración: las cuentas se guardan en este navegador. Para publicar la aplicación se recomienda conectar Firebase Authentication o un servidor seguro.</p>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="../js/app.js"></script></body></html>
